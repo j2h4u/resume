@@ -1,141 +1,50 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Maxim Brashenko — Resume</title>
-  <style>
-    :root { --ink:#17191c; --muted:#5f6772; --accent:#1769aa; --rule:#d9dee5; }
-    * { box-sizing: border-box; }
-    html { background:#eef1f4; }
-    body { margin:0; color:var(--ink); font:9.5pt/1.25 Arial, Helvetica, sans-serif; }
-    main { position:relative; width:210mm; min-height:297mm; margin:18px auto; padding:10mm 15mm 9mm; background:#fff; box-shadow:0 3px 20px #0002; }
-    header { border-bottom:2px solid var(--ink); padding-bottom:3.5mm; margin-bottom:3.5mm; }
-    h1 { margin:0 0 1mm; font-size:25pt; line-height:1; letter-spacing:-.6px; }
-    .headline { font-size:12.2pt; font-weight:700; }
-    .contact { margin-top:2.2mm; color:var(--muted); font-size:9.3pt; }
-    a { color:var(--accent); text-decoration:underline; text-decoration-thickness:.65px; text-underline-offset:1.5px; }
-    .download-pdf { position:fixed; top:18px; right:18px; z-index:1; padding:8px 12px; border-radius:5px; background:var(--accent); color:#fff; font-size:9.2pt; font-weight:700; text-decoration:none; box-shadow:0 2px 10px #0002; }
-    .download-pdf:hover { background:#12568c; }
-    section { margin-top:3mm; }
-    h2 { margin:0 0 2.4mm; color:var(--accent); font-size:9.4pt; line-height:1; letter-spacing:1.25px; text-transform:uppercase; }
-    p { margin:0; }
-    .summary { font-size:10pt; }
-    .skills { color:#30353b; }
-    .ai-stack { margin-top:.8mm; color:#30353b; font-size:9.1pt; }
-    .languages { margin-top:.8mm; color:var(--muted); font-size:9.1pt; }
-    .job { margin-top:2.2mm; break-inside:avoid; }
-    .job:first-of-type { margin-top:0; }
-    .job-head { display:grid; grid-template-columns:1fr auto; gap:10mm; align-items:baseline; }
-    .role { font-size:11pt; font-weight:700; }
-    .company { font-weight:700; }
-    .dates { color:var(--muted); font-size:9.1pt; white-space:nowrap; }
-    ul { margin:1mm 0 0; padding-left:4.8mm; }
-    li { margin:.4mm 0; padding-left:.7mm; }
-    .note { color:var(--muted); font-size:9.1pt; }
-    .document-footer { display:none; position:absolute; right:15mm; bottom:4mm; color:var(--muted); font-size:7.4pt; }
-    @page { size:A4; margin:0; }
-    @media print {
-      html, body { background:#fff; }
-      main { margin:0; box-shadow:none; }
-      .download-pdf { display:none; }
-      .document-footer { display:block; }
-    }
-    @media (max-width: 800px) {
-      html { background:#fff; }
-      .download-pdf { position:static; display:table; margin:16px 24px 0 auto; }
-      main { width:auto; min-height:0; margin:0; padding:24px; box-shadow:none; }
-      .job-head { grid-template-columns:1fr; gap:2px; }
-    }
-  </style>
-</head>
-<body>
-<a class="download-pdf" href="maxim-brashenko-resume.pdf" download>Download PDF</a>
-<main>
-  <header>
-    <h1>Maxim Brashenko</h1>
-    <div class="headline">AI-Native Engineer · Agent Infrastructure, Context Engineering &amp; Developer Experience</div>
-    <div class="contact">
-      Almaty, Kazakhstan &nbsp;·&nbsp;
-      <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> &nbsp;·&nbsp;
-      <a href="https://www.linkedin.com/in/j2h4u/">linkedin.com/in/j2h4u</a> &nbsp;·&nbsp;
-      <a href="https://github.com/j2h4u">github.com/j2h4u</a>
-    </div>
-  </header>
-
-  <section>
-    <h2>Profile</h2>
-    <p class="summary">Hands-on engineer and active open-source contributor building AI platforms and developer tools for software engineers, coding agents, and AI-assisted product teams. Turns ambiguous or fragile systems into reliable infrastructure, with experience across agent experience, RAG and hybrid retrieval, MCP, context engineering, automation, ETL, and on-prem AI.</p>
-  </section>
-
-  <section>
-    <h2>Core expertise</h2>
-      <p class="skills">Agent infrastructure · AI product engineering · Developer experience · Agent experience · LLM applications · Agentic systems · RAG and hybrid retrieval · Context engineering · MCP · AI-assisted development · Python · TypeScript · Go · Rust · Bash · Linux · Docker</p>
-      <p class="ai-stack"><strong>AI-native development since 2022:</strong> Codex, OpenCode, Claude Code, Hermes, and Prime Agent embedded across the full engineering workflow—from coding and review to debugging, DevOps, infrastructure, and systems administration.</p>
-      <p class="languages"><strong>Languages:</strong> Russian (native) · English (intermediate)</p>
-  </section>
-
-  <section>
-    <h2>Selected Experience · 2019–Present</h2>
-
-    <article class="job">
-      <div class="job-head">
-        <div><span class="role">Technical Partner &amp; Principal Product Engineer</span> · <a class="company" href="https://knowlu.me/">Knowlume</a></div>
-        <div class="dates">Mar 2026 — Present</div>
-      </div>
-      <ul>
-        <li>Own the engineering side of an early-stage SaaS product in direct partnership with the founder, from product capabilities and architecture through deployment, infrastructure, integrations, and production support.</li>
-        <li>Stabilized critical workflows while reducing some operations from tens of minutes to seconds, and continue to improve the system without interrupting active product development.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <div><span class="role">Independent AI Platform &amp; Product Engineer</span> · <span class="company">Self-employed</span></div>
-        <div class="dates">Aug 2025 — Present</div>
-      </div>
-      <ul>
-        <li>Build internal platforms and agent-native developer tools that help engineers, generalists, and coding agents understand codebases, review changes, manage context, and ship software more reliably.</li>
-        <li>Deliver MCP integrations, RAG and retrieval systems, data pipelines, on-prem AI, self-hosted Windmill workflows, and brownfield product recovery for founders and small teams.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <div><span class="role">Technical Partner</span> · <span class="company">Khabaroff Studio</span></div>
-        <div class="dates">Nov 2025 — Mar 2026</div>
-      </div>
-      <ul>
-        <li>Owned technical delivery for private B2B projects: clarified requirements, designed architectures, built integrations, and delivered working systems.</li>
-        <li>Stabilized and redesigned an ETL pipeline processing millions of Excel rows: reduced runtime from 20–30 hours to 8 minutes, made results deterministic, and uncovered errors in earlier manual calculations.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-          <div><span class="role">Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer</span> · <span class="company">Hiveon</span></div>
-        <div class="dates">Oct 2019 — Jul 2025</div>
-      </div>
-      <ul>
-        <li>Joined after contributing improvements to Hiveon’s public projects, moved from technical support into ASIC firmware within two weeks, and developed operational tooling in Go and Bash across heterogeneous ASIC and GPU mining hardware.</li>
-        <li>Led a 5–6 person engineering team while remaining a hands-on contributor; later returned to a senior individual-contributor role with staff-level scope, reporting directly to the CTO.</li>
-        <li>Reverse-engineered device behavior, reviewed code, resolved production incidents, mentored engineers and QA specialists, and helped teams navigate a complex hardware domain.</li>
-          <li>Served concurrently as Forward-Deployed Engineer / Technical Success Partner for Hiveon partners WATTUM (Texas, USA), Adaptic (Sweden), and Block One Technology (Canada), embedding with client teams and turning field failures into product improvements.</li>
-      </ul>
-    </article>
-  </section>
-
-  <section>
-    <h2>Developer tooling, open source &amp; AI projects</h2>
-    <p class="note"><strong>Open source:</strong> Contributor to ctx.rs, Hermes Agent, Context Gateway, Git. Ship. Done., and OpenClaw.</p>
-    <ul class="note">
-      <li><strong>Agent-native engineering:</strong> Enji Guard CLI/MCP for automated code audits; Cross AI Review for adversarial multi-agent review and planning.</li>
-      <li><strong>Coding-agent DX:</strong> tools for context optimization, repository analysis, session management, AI-facing documentation, Claude Code workflows, and safe codebase exploration.</li>
-      <li><strong>MCP &amp; retrieval:</strong> multiple agent-facing MCP servers; dotmd hybrid RAG combining semantic search, BM25, knowledge graphs, RRF, and cross-encoder reranking.</li>
-    </ul>
-  </section>
-  <footer class="document-footer">Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer>
-</main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxim Brashenko — Resume</title><link rel="icon" href="favicon.svg"><link rel="alternate" type="text/markdown" href="maxim-brashenko-resume.md"><style>:root{--ink:#17191c;--muted:#5f6772;--accent:#1769aa}*{box-sizing:border-box}html{background:#eef1f4}body{margin:0;color:var(--ink);font:10pt/1.3 Arial,Helvetica,sans-serif}main{width:210mm;margin:16px auto;padding:12mm 15mm;background:white;box-shadow:0 3px 20px #0002}h1{font-size:25pt;line-height:1;margin:0 0 2mm}h1+p{font-size:15pt;margin:0}h1+p+p{font-size:10pt;font-weight:bold;margin:1mm 0}h1+p+p+p{font-size:9pt;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:3mm}h2{color:var(--accent);font-size:10pt;text-transform:uppercase;letter-spacing:1px;margin:3mm 0 1.5mm;break-after:avoid}h3{font-size:11pt;margin:2mm 0 0;break-after:avoid}h3+p{color:var(--muted);font-size:9pt;margin:0;break-after:avoid}p{margin:1mm 0}ul{padding-left:5mm;margin:1mm 0}li{margin:.5mm 0;break-inside:avoid}a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}nav a{padding:8px 12px;background:var(--accent);color:white;border-radius:4px;text-decoration:none}footer{font-size:8pt;color:var(--muted);margin-top:3mm}@page{size:A4;margin:12mm 15mm}@media print{html{background:white}nav{display:none}main{width:auto;margin:0;padding:0;box-shadow:none}body{font-size:9pt;line-height:1.19}h2{margin:2.2mm 0 1mm}h3{font-size:10pt;margin:1.5mm 0 0}p{margin:.65mm 0}li{margin:.35mm 0}footer{margin-top:2mm}}@media screen and (max-width:820px){main{width:auto;margin:0;padding:20px;box-shadow:none}}
+</style></head>
+<body><nav aria-label="Resume formats"><a href="maxim-brashenko-resume.pdf" download>Download PDF</a> <a href="maxim-brashenko-resume.md">View Markdown</a> <a href="maxim-brashenko-resume.md" download>Download Markdown</a></nav><main><h1>Maxim Brashenko</h1>
+<p><strong>AI Productivity Engineer</strong></p>
+<p>Developer Acceleration · Human–Agent Collaboration · Quality Engineering</p>
+<p>Almaty, Kazakhstan · <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> · <a href="https://www.linkedin.com/in/j2h4u/">linkedin.com/in/j2h4u</a> · <a href="https://github.com/j2h4u">github.com/j2h4u</a></p>
+<h2>Profile</h2>
+<p>I help engineering teams build better software with AI. My focus is on improving existing products, reducing unnecessary complexity, strengthening quality gates, and making collaboration between people and AI agents more effective. I combine hands-on engineering with user discovery and experimentation, favoring proven solutions over building from scratch.</p>
+<h2>Core expertise</h2>
+<p><strong>Engineering Productivity:</strong> Internal developer tooling · SDLC/PDLC continuous improvement · Developer Experience (DX) · Agent Experience (AX) · Human–Agent Collaboration</p>
+<p><strong>Quality Engineering:</strong> Quality gates · Complexity reduction · Static analysis · Spec-driven development · Automated code review</p>
+<p><strong>AI-Native Development:</strong> Agentic workflows · Harness engineering · Context engineering · MCP · RAG &amp; hybrid retrieval</p>
+<p><strong>Product Discovery:</strong> User research · Rapid prototyping · Hypothesis validation</p>
+<p><strong>Technical Expertise:</strong> Open-source engineering · Systems integration · Python · Go · TypeScript · Rust · Bash · Linux · Docker</p>
+<p><strong>AI-native practitioner since 2022.</strong></p>
+<p><strong>Languages:</strong> Russian (native) · English (intermediate)</p>
+<h2>Selected Experience · 2019–Present</h2>
+<h3>Hands-on Technical Partner · <a href="https://knowlu.me/">Knowlume</a></h3>
+<p>Mar 2026 — Present</p>
+<ul>
+<li>Improve an existing knowledge-processing SaaS product in a fully AI-native development environment.</li>
+<li>Established deterministic quality gates, including mutation testing, static analysis, and code duplication detection, to improve the reliability of agent-generated software.</li>
+<li>Reduced unnecessary complexity by removing redundant code and replacing custom implementations with existing libraries.</li>
+<li>Embedded Hermes as a proactive AI teammate across project management, product analytics, SRE, and FinOps, automating backlog grooming, business reporting, production observability, cost forecasting, and proactive alerting.</li>
+<li>Stabilized critical workflows and reduced processing times from tens of minutes to seconds.</li>
+</ul>
+<h3>Technical Partner · Khabaroff Studio</h3>
+<p>Nov 2025 — Mar 2026</p>
+<ul>
+<li>Audited, simplified, and stabilized AI-generated codebases across client projects, addressing technical debt and reliability issues.</li>
+<li>Redesigned an ETL pipeline processing millions of Excel rows using PostgreSQL, Redis, and Metabase for executive and marketing analytics. Reduced processing time from 20–30 hours to 8 minutes, made results deterministic, and uncovered errors in previous manual calculations.</li>
+<li>Developed Telegram bots, automation tools, and internal observability tooling to improve operational efficiency and infrastructure reliability.</li>
+</ul>
+<h3>Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer · Hiveon</h3>
+<p>Oct 2019 — Jul 2025</p>
+<ul>
+<li>Joined after contributing improvements to Hiveon’s public projects, moved from technical support into ASIC firmware within two weeks, and developed operational tooling in Go and Bash across heterogeneous ASIC and GPU mining hardware.</li>
+<li>Led a 5–6 person engineering team while remaining a hands-on contributor; later returned to a senior individual-contributor role with staff-level scope, reporting directly to the CTO.</li>
+<li>Reverse-engineered device behavior, reviewed code, resolved production incidents, mentored engineers and QA specialists, and helped teams navigate a complex hardware domain.</li>
+<li>Served concurrently as Forward-Deployed Engineer / Technical Success Partner for Hiveon partners WATTUM (Texas, USA), Adaptic (Sweden), and Block One Technology (Canada), embedding with client teams and turning field failures into product improvements.</li>
+</ul>
+<h2>Developer tooling, open source &amp; AI projects</h2>
+<p><strong>Open source:</strong> Contributor to ctx.rs, Hermes Agent, Context Gateway, Git. Ship. Done., and OpenClaw.</p>
+<ul>
+<li><strong>Agent-native engineering:</strong> Enji Guard CLI/MCP for automated code audits; Cross AI Review for adversarial multi-agent review and planning.</li>
+<li><strong>Coding-agent DX:</strong> tools for context optimization, repository analysis, session management, AI-facing documentation, Claude Code workflows, and safe codebase exploration.</li>
+<li><strong>MCP &amp; retrieval:</strong> multiple agent-facing MCP servers; dotmd hybrid RAG combining semantic search, BM25, knowledge graphs, RRF, and cross-encoder reranking.</li>
+</ul>
+<footer>Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer></main></body></html>
