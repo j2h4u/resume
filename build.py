@@ -17,7 +17,7 @@ def render_html():
     style = (ROOT / 'resume.css').read_text(encoding='utf-8')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxim Brashenko — Resume</title><link rel="icon" href="favicon.svg"><link rel="alternate" type="text/markdown" href="{NAME}.md"><style>{style}</style></head>
-<body><nav aria-label="Resume formats"><a href="{NAME}.pdf" download>Download PDF</a> <a href="{NAME}.md">View Markdown</a> <a href="{NAME}.md" download>Download Markdown</a></nav><main>{body}<footer>Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer></main></body></html>
+<body><nav aria-label="Resume formats"><a href="{NAME}.pdf" download>Download PDF</a> <a href="{NAME}.md" download>Download Markdown</a></nav><main>{body}<footer>Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer></main></body></html>
 '''
 
 
