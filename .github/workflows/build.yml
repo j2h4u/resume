@@ -75,6 +75,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Clear conflicting stale Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(gh api "repos/$GITHUB_REPOSITORY/pages/deployments/ce01ee3ebddf05a284f279c505b7e95a37c2a2b6" --jq '.status' 2>/dev/null || true)
+          echo "Previous deployment status: $status"
+          case "$status" in
+            succeed|success|failed|cancelled|canceled) ;;
+            *) gh api -X POST "repos/$GITHUB_REPOSITORY/pages/deployments/ce01ee3ebddf05a284f279c505b7e95a37c2a2b6/cancel" || true ;;
+          esac
       - name: Deploy verified resume
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000
