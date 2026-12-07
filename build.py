@@ -1,0 +1,71 @@
+from pathlib import Path
+from html.parser import HTMLParser
+import argparse
+import re
+import subprocess
+from weasyprint import HTML
+
+ROOT = Path(__file__).resolve().parent
+NAME = 'maxim-brashenko-resume'
+SOURCE = ROOT / f'{NAME}.md'
+PAGE = ROOT / 'index.html'
+PDF = ROOT / f'{NAME}.pdf'
+
+
+def render_html():
+    body = subprocess.check_output(['pandoc', '--from=commonmark', '--to=html5', '--wrap=none', str(SOURCE)], text=True)
+    style = (ROOT / 'resume.css').read_text(encoding='utf-8')
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxim Brashenko — Resume</title><link rel="icon" href="favicon.svg"><link rel="alternate" type="text/markdown" href="{NAME}.md"><style>{style}</style></head>
+<body><nav aria-label="Resume formats"><a href="{NAME}.pdf" download>Download PDF</a> <a href="{NAME}.md">View Markdown</a> <a href="{NAME}.md" download>Download Markdown</a></nav><main>{body}<footer>Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer></main></body></html>
+'''
+
+
+class MainText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.inside = False
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'main':
+            self.inside = True
+
+    def handle_endtag(self, tag):
+        if tag == 'main':
+            self.inside = False
+
+    def handle_data(self, data):
+        if self.inside:
+            self.parts.append(data)
+
+
+def validate(rendered):
+    if PAGE.read_text(encoding='utf-8') != rendered:
+        raise SystemExit('HTML is out of date; run python build.py')
+    info = subprocess.check_output(['pdfinfo', str(PDF)], text=True)
+    if not re.search(r'^Pages:\s+1$', info, re.M):
+        raise SystemExit('Expected a one-page PDF')
+    parser = MainText()
+    parser.feed(rendered)
+    actual = subprocess.check_output(['pdftotext', '-raw', str(PDF), '-'], text=True)
+    def normalize(value):
+        return re.sub(r'\s+|•', '', value).casefold()
+    if normalize(' '.join(parser.parts)) != normalize(actual):
+        raise SystemExit('PDF text differs from HTML')
+    print('Verified: current HTML, one-page PDF, matching text')
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument('--check', action='store_true', help='Validate committed artifacts without rebuilding')
+    args = cli.parse_args()
+    rendered = render_html()
+    if not args.check:
+        PAGE.write_text(rendered, encoding='utf-8')
+        HTML(filename=str(PAGE)).write_pdf(str(PDF))
+    validate(rendered)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,42 @@
+name: Resume build
+on:
+  push:
+    branches: [master, 'build/**']
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    if: "!startsWith(github.ref, 'refs/heads/build/') || github.event_name == 'pull_request'"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y pandoc poppler-utils fonts-liberation libpango-1.0-0 libpangoft2-1.0-0
+      - run: pip install -r requirements.txt
+      - run: python build.py --check
+  generate:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/build/')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y pandoc poppler-utils fonts-liberation libpango-1.0-0 libpangoft2-1.0-0
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - name: Commit generated formats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html maxim-brashenko-resume.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Build resume HTML and PDF"
+            git push
+          fi
