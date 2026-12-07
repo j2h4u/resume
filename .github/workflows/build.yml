@@ -1,30 +1,33 @@
-name: Resume build
+name: Resume build and publish
 on:
   push:
-    branches: [master, 'build/**']
+    branches: [master]
+    paths:
+      - maxim-brashenko-resume.md
+      - resume.css
+      - build.py
+      - requirements.txt
+      - favicon.svg
+      - .github/workflows/build.yml
+      - index.html
+      - maxim-brashenko-resume.pdf
   pull_request:
     branches: [master]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: resume-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  verify:
+  build:
     runs-on: ubuntu-24.04
-    if: "!startsWith(github.ref, 'refs/heads/build/') || github.event_name == 'pull_request'"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y pandoc poppler-utils fonts-liberation libpango-1.0-0 libpangoft2-1.0-0
-      - run: pip install -r requirements.txt
-      - run: python build.py --check
-  generate:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/build/')
     permissions:
       contents: write
-    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,11 +35,46 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python build.py
       - name: Commit generated formats
+        id: publish
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         run: |
+          # Never publish artifacts built from an obsolete source revision.
+          git fetch origin master
+          if [ "$(git rev-parse origin/master)" != "$(git rev-parse HEAD)" ]; then
+            echo "A newer revision exists; skipping publication."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html maxim-brashenko-resume.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Build resume HTML and PDF"
-            git push
+            git push origin HEAD:master
           fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Stage public files only
+        if: steps.publish.outputs.ready == 'true'
+        run: |
+          mkdir -p site
+          cp index.html maxim-brashenko-resume.md maxim-brashenko-resume.pdf favicon.svg site/
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.publish.outputs.ready == 'true'
+        with:
+          path: site
+    outputs:
+      ready: ${{ steps.publish.outputs.ready }}
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified resume
+        id: deployment
+        uses: actions/deploy-pages@v4

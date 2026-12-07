@@ -14,8 +14,8 @@ python build.py
 python build.py --check
 ```
 
-The build renders Markdown with Pandoc, prints HTML with WeasyPrint (no browser), and verifies that the PDF is one page and contains the same text as the HTML. Commit the source and generated formats together.
+The build renders Markdown with Pandoc, prints HTML with WeasyPrint (no browser), and verifies that the PDF is one page and contains the same text as the HTML. Local builds are optional; CI generates and commits both artifacts automatically.
 
-CI checks committed artifacts on master and pull requests. Pushing a branch under `build/` also regenerates and commits the outputs; review and merge that branch into master to publish. GitHub Pages serves the root directory, with Jekyll disabled to preserve raw Markdown.
+Edit the Markdown directly on master (including through the GitHub web editor or API). GitHub Actions builds and verifies both formats, commits the generated files back to master, and explicitly deploys the verified public files to GitHub Pages. Pull requests build and validate without publishing. A manual run is also available from the Actions tab. No intermediate build branch is needed. The workflow uses the repository GITHUB_TOKEN; its generated commits do not recursively trigger the workflow. GitHub Pages supports direct deployment from this workflow on the configured source branch; the recommended Pages source setting is GitHub Actions.
 
 Keep the public PDF and Markdown filenames stable so shared links remain valid.
