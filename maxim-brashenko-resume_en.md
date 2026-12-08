@@ -20,7 +20,7 @@ Mar 2026 — Present
 - Embedded Hermes as a proactive AI teammate across project management, product analytics, SRE, and FinOps, automating backlog grooming, business reporting, production observability, cost forecasting, and proactive alerting.
 - Stabilized critical workflows and reduced processing times from tens of minutes to seconds.
 
-### Technical Partner · Khabaroff Studio
+### Technical Partner · [Khabaroff Studio](https://khabaroff.studio/)
 
 Nov 2025 — Mar 2026
 
@@ -28,7 +28,7 @@ Nov 2025 — Mar 2026
 - Redesigned an ETL pipeline processing millions of Excel rows using PostgreSQL, Redis, and Metabase for executive and marketing analytics. Reduced processing time from 20–30 hours to 8 minutes, made results deterministic, and uncovered errors in previous manual calculations.
 - Developed Telegram bots, automation tools, and internal observability tooling to improve operational efficiency and infrastructure reliability.
 
-### Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer · Hiveon
+### Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer · [Hiveon](https://hiveon.net/)
 
 Oct 2019 — Jul 2025
 
