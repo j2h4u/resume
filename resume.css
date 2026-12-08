@@ -183,3 +183,53 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
     .language-switch { margin-left: 0; }
   }
 }
+
+/* Compact mobile toolbar and independent appearance controls. */
+:root {
+  --space-mobile-toolbar: .625rem;
+  --space-mobile-header: .75rem;
+  --space-mobile-paragraph: .5rem;
+  --space-mobile-section: 1.5rem;
+  --space-mobile-control: .5rem;
+}
+.format-short, .language-dropdown, .mobile-appearance { display: none; }
+@media screen {
+  @media (max-width: 40rem) {
+    :root {
+      --space-header: var(--space-mobile-header);
+      --space-paragraph: var(--space-mobile-paragraph);
+      --space-section: var(--space-mobile-section);
+    }
+    .toolbar {
+      padding: var(--space-mobile-toolbar);
+      gap: var(--space-mobile-control);
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+    .downloads { flex-basis: auto; flex-wrap: nowrap; }
+    .toolbar .downloads a { padding-inline: var(--space-mobile-control); }
+    .format-long { display: none; }
+    .format-short { display: inline; }
+    .theme-ready .language-switch { display: none; }
+    .theme-ready .language-dropdown { display: block; margin-left: auto; }
+    .language-dropdown label {
+      display: flex; align-items: center; gap: var(--space-inline);
+      min-height: var(--size-control); padding-inline: var(--space-mobile-control);
+      border: 1px solid var(--border); border-radius: var(--radius-control);
+      background: var(--control); color: var(--ink);
+    }
+    .language-dropdown select {
+      font: var(--weight-strong) var(--type-control)/var(--leading-heading) var(--font-family);
+      color: var(--ink); background: var(--control); border: 0; min-height: var(--size-control);
+      cursor: pointer;
+    }
+    .language-dropdown select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .theme-ready .desktop-theme { display: none; }
+    .mobile-appearance { display: flex; justify-content: flex-end; margin-top: var(--space-section); }
+    .mobile-appearance .theme-switch { justify-content: flex-end; }
+    h1 + p + p { margin-block: var(--space-inline); }
+  }
+}
+@media print {
+  .mobile-appearance, .language-dropdown { display: none; }
+}
