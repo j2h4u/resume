@@ -184,6 +184,56 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
     .language-switch { margin-left: 0; }
   }
 }
+
+/* Compact mobile toolbar and independent appearance controls. */
+:root {
+  --space-mobile-toolbar: .625rem;
+  --space-mobile-header: .75rem;
+  --space-mobile-paragraph: .5rem;
+  --space-mobile-section: 1.5rem;
+  --space-mobile-control: .5rem;
+}
+.format-short, .language-dropdown, .mobile-appearance { display: none; }
+@media screen {
+  @media (max-width: 40rem) {
+    :root {
+      --space-header: var(--space-mobile-header);
+      --space-paragraph: var(--space-mobile-paragraph);
+      --space-section: var(--space-mobile-section);
+    }
+    .toolbar {
+      padding: var(--space-mobile-toolbar);
+      gap: var(--space-mobile-control);
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+    .downloads { flex-basis: auto; flex-wrap: nowrap; }
+    .toolbar .downloads a { padding-inline: var(--space-mobile-control); }
+    .format-long { display: none; }
+    .format-short { display: inline; }
+    .theme-ready .language-switch { display: none; }
+    .theme-ready .language-dropdown { display: block; margin-left: auto; }
+    .language-dropdown label {
+      display: flex; align-items: center; gap: var(--space-inline);
+      min-height: var(--size-control); padding-inline: var(--space-mobile-control);
+      border: 1px solid var(--border); border-radius: var(--radius-control);
+      background: var(--control); color: var(--ink);
+    }
+    .language-dropdown select {
+      font: var(--weight-strong) var(--type-control)/var(--leading-heading) var(--font-family);
+      color: var(--ink); background: var(--control); border: 0; min-height: var(--size-control);
+      cursor: pointer;
+    }
+    .language-dropdown select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .theme-ready .desktop-theme { display: none; }
+    .mobile-appearance { display: flex; justify-content: flex-end; margin-top: var(--space-section); }
+    .mobile-appearance .theme-switch { justify-content: flex-end; }
+    h1 + p + p { margin-block: var(--space-inline); }
+  }
+}
+@media print {
+  .mobile-appearance, .language-dropdown { display: none; }
+}
 </style><script>(() => {
   const root = document.documentElement;
   const modes = ['light', 'system', 'dark'];
@@ -205,13 +255,13 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
         apply();
       });
     });
-    root.classList.add('theme-ready');
+    root.classList.add('theme-ready'); const select = document.getElementById('resume-language'); if (select) { select.addEventListener('change', () => { window.location.href = select.value; }); }
   });
 })();</script></head>
-<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="../maxim-brashenko-resume_ru.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="maxim-brashenko-resume.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div><div class="language-switch" role="group" aria-label="Language"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="ru" lang="ru" aria-current="page">RU</a></div><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main><h1>Максим Бращенко</h1>
+<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="../maxim-brashenko-resume_ru.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="../maxim-brashenko-resume_ru.md" download aria-label="Download Markdown"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="format-long">Markdown</span><span class="format-short" aria-hidden="true">MD</span></a></div><div class="language-switch" role="group" aria-label="Language"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="ru" lang="ru" aria-current="page">RU</a></div><div class="language-dropdown"><label><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg><select aria-label="Язык резюме" id="resume-language"><option value="../">EN</option><option value="./" selected>RU</option></select></label></div><div class="theme-switch desktop-theme" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main><h1>Максим Бращенко</h1>
 <p><strong>AI Productivity Engineer</strong></p>
 <p>Повышение продуктивности разработчиков · Совместная работа людей и AI-агентов · Инженерия качества</p>
-<p>Алматы, Казахстан · <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> · <a href="https://www.linkedin.com/in/j2h4u/">linkedin.com/in/j2h4u</a> · <a href="https://github.com/j2h4u">github.com/j2h4u</a></p>
+<p>Алматы, Казахстан · <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> · <a href="https://www.linkedin.com/in/j2h4u/">LinkedIn</a> · <a href="https://github.com/j2h4u">GitHub</a></p>
 <p>Помогаю инженерным командам создавать более качественное ПО с помощью AI. Развиваю существующие продукты, снижаю избыточную сложность, совершенствую механизмы контроля качества и повышаю эффективность совместной работы людей и AI-агентов. Совмещаю практическую инженерию с исследованием потребностей пользователей и экспериментами, предпочитая проверенные решения разработке с нуля.</p>
 <h2>Опыт работы · 2019 — настоящее время</h2>
 <details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Технический партнёр (hands-on) · <a href="https://knowlu.me/">Knowlume</a></span><span class="experience-dates">Март 2026 — настоящее время</span></span></summary>
@@ -253,4 +303,4 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
 <li><strong>DX кодовых агентов:</strong> Инструменты оптимизации контекста, анализа репозиториев, управления сессиями, документации для AI, рабочих процессов Claude Code и безопасного исследования кодовых баз.</li>
 <li><strong>MCP и поиск:</strong> Несколько MCP-серверов для агентов; гибридный RAG dotmd, объединяющий семантический поиск, BM25, графы знаний, RRF и переранжирование с помощью cross-encoder.</li>
 </ul>
-<footer>Актуальная версия: <a href="https://j2h4u.github.io/resume/ru/">j2h4u.github.io/resume/ru/</a></footer></main></body></html>
+<footer>Актуальная версия: <a href="https://j2h4u.github.io/resume/ru/">j2h4u.github.io/resume/ru/</a></footer><div class="mobile-appearance"><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></div></main></body></html>
