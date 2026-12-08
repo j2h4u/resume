@@ -19,6 +19,8 @@
   --space-paragraph: .625rem;
   --space-list: .625rem;
   --space-position: 1.5rem;
+  --space-disclosure: .875rem;
+  --size-disclosure-icon: .5rem;
   --space-section: 2rem;
   --space-header: 1.25rem;
   --space-page: clamp(1.25rem, 5vw, 3rem);
@@ -146,6 +148,29 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
   main { margin: 0; }
   h2, h3 { break-after: avoid; }
 }
+
+/* Native experience disclosures, independent of the print projection. */
+@media screen {
+  .experience-item { border-bottom: 1px solid var(--border); }
+  .experience-item summary {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-control); padding: var(--space-disclosure) 0;
+    cursor: pointer; list-style: none;
+  }
+  .experience-item summary::-webkit-details-marker { display: none; }
+  .experience-item summary::after {
+    content: ""; flex: none;
+    width: var(--size-disclosure-icon); height: var(--size-disclosure-icon);
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); margin: 0 var(--space-control);
+  }
+  .experience-item[open] summary::after { transform: rotate(225deg); }
+  .experience-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .experience-label { display: flex; flex-direction: column; gap: var(--space-inline); min-width: 0; }
+  .experience-title { font-size: var(--type-position); font-weight: var(--weight-strong); line-height: var(--leading-heading); }
+  .experience-dates { font-size: var(--type-meta); color: var(--muted); }
+  .experience-item > ul { margin-top: 0; margin-bottom: var(--space-disclosure); }
+}
 </style><script>(() => {
   const root = document.documentElement;
   const modes = ['light', 'system', 'dark'];
@@ -174,11 +199,9 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
 <p><strong>AI Productivity Engineer</strong></p>
 <p>Developer Acceleration · Human–Agent Collaboration · Quality Engineering</p>
 <p>Almaty, Kazakhstan · <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> · <a href="https://www.linkedin.com/in/j2h4u/">linkedin.com/in/j2h4u</a> · <a href="https://github.com/j2h4u">github.com/j2h4u</a></p>
-<h2>Profile</h2>
 <p>I help engineering teams build better software with AI. My focus is on improving existing products, reducing unnecessary complexity, strengthening quality gates, and making collaboration between people and AI agents more effective. I combine hands-on engineering with user discovery and experimentation, favoring proven solutions over building from scratch.</p>
 <h2>Selected Experience · 2019–Present</h2>
-<h3>Hands-on Technical Partner · <a href="https://knowlu.me/">Knowlume</a></h3>
-<p>Mar 2026 — Present</p>
+<details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Hands-on Technical Partner · <a href="https://knowlu.me/">Knowlume</a></span><span class="experience-dates">Mar 2026 — Present</span></span></summary>
 <ul>
 <li>Improve an existing knowledge-processing SaaS product in a fully AI-native development environment.</li>
 <li>Established deterministic quality gates, including mutation testing, static analysis, and code duplication detection, to improve the reliability of agent-generated software.</li>
@@ -186,21 +209,22 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
 <li>Embedded Hermes as a proactive AI teammate across project management, product analytics, SRE, and FinOps, automating backlog grooming, business reporting, production observability, cost forecasting, and proactive alerting.</li>
 <li>Stabilized critical workflows and reduced processing times from tens of minutes to seconds.</li>
 </ul>
-<h3>Technical Partner · Khabaroff Studio</h3>
-<p>Nov 2025 — Mar 2026</p>
+</details>
+<details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Technical Partner · Khabaroff Studio</span><span class="experience-dates">Nov 2025 — Mar 2026</span></span></summary>
 <ul>
 <li>Audited, simplified, and stabilized AI-generated codebases across client projects, addressing technical debt and reliability issues.</li>
 <li>Redesigned an ETL pipeline processing millions of Excel rows using PostgreSQL, Redis, and Metabase for executive and marketing analytics. Reduced processing time from 20–30 hours to 8 minutes, made results deterministic, and uncovered errors in previous manual calculations.</li>
 <li>Developed Telegram bots, automation tools, and internal observability tooling to improve operational efficiency and infrastructure reliability.</li>
 </ul>
-<h3>Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer · Hiveon</h3>
-<p>Oct 2019 — Jul 2025</p>
+</details>
+<details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer · Hiveon</span><span class="experience-dates">Oct 2019 — Jul 2025</span></span></summary>
 <ul>
 <li>Joined after contributing improvements to Hiveon’s public projects, moved from technical support into ASIC firmware within two weeks, and developed operational tooling in Go and Bash across heterogeneous ASIC and GPU mining hardware.</li>
 <li>Led a 5–6 person engineering team while remaining a hands-on contributor; later returned to a senior individual-contributor role with staff-level scope, reporting directly to the CTO.</li>
 <li>Reverse-engineered device behavior, reviewed code, resolved production incidents, mentored engineers and QA specialists, and helped teams navigate a complex hardware domain.</li>
 <li>Served concurrently as Forward-Deployed Engineer / Technical Success Partner for Hiveon partners WATTUM (Texas, USA), Adaptic (Sweden), and Block One Technology (Canada), embedding with client teams and turning field failures into product improvements.</li>
 </ul>
+</details>
 <h2>Core expertise</h2>
 <p><strong>Engineering Productivity:</strong> Internal developer tooling · SDLC/PDLC continuous improvement · Developer Experience (DX) · Agent Experience (AX) · Human–Agent Collaboration</p>
 <p><strong>Quality Engineering:</strong> Quality gates · Complexity reduction · Static analysis · Spec-driven development · Automated code review</p>
