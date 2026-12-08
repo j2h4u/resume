@@ -26,6 +26,8 @@
   --space-toolbar: .875rem;
   --space-control: .5rem;
   --space-control-group: 1.75rem;
+  --space-contact-links: 1rem;
+  --size-contact-icon: 1.0625rem;
   --page-width: 56rem;
   --radius-control: .625rem;
   --size-control: 2.75rem;
@@ -232,4 +234,29 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
 }
 @media print {
   .mobile-appearance, .language-dropdown { display: none; }
+}
+
+/* Web contact projection: readable labels, compact layout, accessible links. */
+@media screen {
+  .contact-block {
+    font-size: var(--type-meta);
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-header);
+    margin: var(--space-paragraph) 0;
+  }
+  .contact-location { margin: 0; }
+  .contact-links {
+    display: flex; align-items: center; flex-wrap: wrap;
+    column-gap: var(--space-contact-links);
+  }
+  .contact-links a {
+    display: inline-flex; align-items: center; gap: var(--space-inline);
+    min-height: var(--size-control);
+    text-decoration: none;
+    font-weight: var(--weight-strong);
+  }
+  .contact-links a:hover { text-decoration: underline; }
+  .contact-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .contact-links svg { width: var(--size-contact-icon); height: var(--size-contact-icon); flex: none; }
 }

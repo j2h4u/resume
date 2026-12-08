@@ -26,21 +26,39 @@ def render_body(source, interactive):
     if not interactive:
         return to_html(document['blocks'])
 
-    # Shorten only the display labels of the header's contact links.
-    # The original Markdown and the print projection retain full URLs.
-    labels = {
-        'https://www.linkedin.com/in/j2h4u/': 'LinkedIn',
-        'https://github.com/j2h4u': 'GitHub',
+    # Project the contact paragraph as a location and a compact link group.
+    # The Markdown and print AST retain full addresses.
+    contacts = {
+        'mailto:maxim.brashenko+cv@gmail.com': ('Email', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+        'https://www.linkedin.com/in/j2h4u/': ('LinkedIn', '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/>'),
+        'https://github.com/j2h4u': ('GitHub', '<path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.3a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 7a4.4 4.4 0 0 0-.1-3.3s-1-.3-3.5 1.3a13.4 13.4 0 0 0-7 0C5.4 3.4 4.4 3.7 4.4 3.7A4.4 4.4 0 0 0 4.3 7 4.7 4.7 0 0 0 3 10.4c0 4.7 2.9 5.7 5.6 6A3 3 0 0 0 8 18.7V22"/>'),
     }
-    for block in document['blocks']:
+    for index, block in enumerate(document['blocks']):
         if block['t'] == 'Header' and block['c'][0] == 2:
             break
-        if block['t'] == 'Para':
-            for inline in block['c']:
-                if inline['t'] == 'Link':
-                    url = inline['c'][2][0]
-                    if url in labels:
-                        inline['c'][1] = [{'t': 'Str', 'c': labels[url]}]
+        if block['t'] != 'Para':
+            continue
+        inlines = block['c']
+        links = [inline for inline in inlines if inline['t'] == 'Link']
+        if [link['c'][2][0] for link in links] != list(contacts):
+            continue
+        first_link = next(i for i, inline in enumerate(inlines) if inline['t'] == 'Link')
+        location = to_html([{'t': 'Plain', 'c': inlines[:first_link]}]).strip().removesuffix('·').strip()
+        rendered_links = []
+        for link in links:
+            url = link['c'][2][0]
+            label, paths = contacts[url]
+            icon = f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{paths}</svg>'
+            rendered_links.append(f'<a href="{url}">{icon}<span>{label}</span></a>')
+        contact_html = (
+            '<div class="contact-block"><p class="contact-location">'
+            + location + '</p><div class="contact-links">'
+            + ' '.join(rendered_links) + '</div></div>'
+        )
+        document['blocks'][index] = {'t': 'RawBlock', 'c': ['html', contact_html]}
+        break
+    else:
+        raise ValueError('Contact paragraph not found')
 
     # Project level-three headings within the experience section as native
     # disclosure widgets. Keep the canonical Markdown and print AST unchanged.
@@ -137,9 +155,14 @@ def validate(rendered, page, pdf, print_rendered):
     web_parser.feed(rendered)
     web_text = ' '.join(web_parser.parts)
     full_text = ' '.join(parser.parts)
-    # The web-only footer controls contain SVG icons but no text.
-    for label, url in [('LinkedIn', 'linkedin.com/in/j2h4u'), ('GitHub', 'github.com/j2h4u')]:
-        full_text = full_text.replace(url, label, 1)
+    # The only intentional text difference is the contact presentation.
+    full_text, replacements = re.subn(
+        r'\s*·\s*maxim\.brashenko\+cv@gmail\.com\s*·\s*linkedin\.com/in/j2h4u\s*·\s*github\.com/j2h4u',
+        ' Email LinkedIn GitHub',
+        full_text, count=1
+    )
+    if replacements != 1:
+        raise SystemExit('Expected full contact addresses in print')
     if normalize(web_text) != normalize(full_text):
         raise SystemExit('Web and print content differs beyond contact labels')
     if normalize(' '.join(parser.parts)) != normalize(actual):
