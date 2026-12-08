@@ -45,7 +45,7 @@ def validate(rendered):
     if PAGE.read_text(encoding='utf-8') != rendered:
         raise SystemExit('HTML is out of date; run python build.py')
     info = subprocess.check_output(['pdfinfo', str(PDF)], text=True)
-    if not re.search(r'^Pages:\s+[12]\s*
+    if not re.search(r'^Pages:\s+[12][ \t]*$', info, re.M):
         raise SystemExit('Expected a one- or two-page PDF')
     parser = MainText()
     parser.feed(rendered)
@@ -55,31 +55,6 @@ def validate(rendered):
     if normalize(' '.join(parser.parts)) != normalize(actual):
         raise SystemExit('PDF text differs from HTML')
     print('Verified: current HTML, one- or two-page PDF, matching text')
-
-
-def main():
-    cli = argparse.ArgumentParser()
-    cli.add_argument('--check', action='store_true', help='Validate committed artifacts without rebuilding')
-    args = cli.parse_args()
-    rendered = render_html()
-    if not args.check:
-        PAGE.write_text(rendered, encoding='utf-8')
-        HTML(filename=str(PAGE)).write_pdf(str(PDF))
-    validate(rendered)
-
-
-if __name__ == '__main__':
-    main()
-, info, re.M):
-        raise SystemExit('Expected a one-page PDF')
-    parser = MainText()
-    parser.feed(rendered)
-    actual = subprocess.check_output(['pdftotext', '-raw', str(PDF), '-'], text=True)
-    def normalize(value):
-        return re.sub(r'\s+|•', '', value).casefold()
-    if normalize(' '.join(parser.parts)) != normalize(actual):
-        raise SystemExit('PDF text differs from HTML')
-    print('Verified: current HTML, one-page PDF, matching text')
 
 
 def main():
