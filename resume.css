@@ -25,6 +25,7 @@
   --space-page: clamp(1.25rem, 5vw, 3rem);
   --space-toolbar: .875rem;
   --space-control: .5rem;
+  --space-control-group: 1.75rem;
   --page-width: 56rem;
   --radius-control: .625rem;
   --size-control: 2.75rem;
@@ -169,4 +170,16 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
   .experience-title { font-size: var(--type-position); font-weight: var(--weight-strong); line-height: var(--leading-heading); }
   .experience-dates { font-size: var(--type-meta); color: var(--muted); }
   .experience-item > ul { margin-top: 0; margin-bottom: var(--space-disclosure); }
+}
+
+@media screen {
+  .toolbar { gap: var(--space-control-group); }
+  .language-switch { display: flex; gap: var(--space-inline); margin-left: auto; }
+  .language-switch a { min-width: var(--size-control); padding: var(--space-control); border-color: transparent; background: transparent; }
+  .language-switch a[aria-current="page"] { background: var(--active); color: var(--active-ink); }
+  @media (max-width: 32rem) {
+    .toolbar { justify-content: space-between; gap: var(--space-control-group); }
+    .downloads { flex-basis: 100%; }
+    .language-switch { margin-left: 0; }
+  }
 }

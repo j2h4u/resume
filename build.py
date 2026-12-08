@@ -8,14 +8,13 @@ from weasyprint import HTML
 
 ROOT = Path(__file__).resolve().parent
 NAME = 'maxim-brashenko-resume'
-SOURCE = ROOT / f'{NAME}.md'
-PAGE = ROOT / 'index.html'
-PDF = ROOT / f'{NAME}.pdf'
+LANGUAGES = ('en', 'ru')
 
 
-def render_body(interactive):
+
+def render_body(source, interactive):
     document = json.loads(subprocess.check_output(
-        ['pandoc', '--from=commonmark', '--to=json', str(SOURCE)], text=True
+        ['pandoc', '--from=commonmark', '--to=json', str(source)], text=True
     ))
 
     def to_html(blocks):
@@ -42,11 +41,7 @@ def render_body(interactive):
                 output.append({'t': 'RawBlock', 'c': ['html', '</details>']})
                 job_open = False
             if level == 2:
-                in_experience = (
-                    bool(title) and title[0]['t'] == 'Str'
-                    and title[0]['c'] == 'Selected'
-                    and len(title) >= 3 and title[2]['c'] == 'Experience'
-                )
+                in_experience = bool(title) and title[0]['t'] == 'Str' and title[0]['c'] in ('Selected', 'Опыт')
             if level == 3 and in_experience:
                 if i + 1 >= len(blocks) or blocks[i + 1]['t'] != 'Para':
                     raise ValueError('Experience heading must be followed by dates')
@@ -70,13 +65,22 @@ def render_body(interactive):
     return to_html(output)
 
 
-def render_html(interactive=True):
-    body = render_body(interactive)
+def render_html(lang, interactive=True):
+    name = f'{NAME}_{lang}'
+    prefix = '../' if lang == 'ru' else ''
+    body = render_body(ROOT / f'{name}.md', interactive)
+    title = 'Максим Бращенко — Резюме' if lang == 'ru' else 'Maxim Brashenko — Resume'
+    current = 'Актуальная версия:' if lang == 'ru' else 'Current version:'
+    canonical = 'https://j2h4u.github.io/resume/' + ('ru/' if lang == 'ru' else '')
+    en_href, ru_href = ('../', './') if lang == 'ru' else ('./', 'ru/')
+    en_active = ' aria-current="page"' if lang == 'en' else ''
+    ru_active = ' aria-current="page"' if lang == 'ru' else ''
+    language_nav = f'<div class="language-switch" role="group" aria-label="Language"><a href="{en_href}" hreflang="en" lang="en"{en_active}>EN</a><a href="{ru_href}" hreflang="ru" lang="ru"{ru_active}>RU</a></div>'
     style = (ROOT / 'resume.css').read_text(encoding='utf-8')
     theme_script = "(() => {\n  const root = document.documentElement;\n  const modes = ['light', 'system', 'dark'];\n  let mode = 'light';\n  try { const saved = localStorage.getItem('resume-theme'); if (modes.includes(saved)) mode = saved; } catch (_) {}\n  function apply() {\n    root.dataset.theme = mode;\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode));\n    });\n  }\n  apply();\n  document.addEventListener('DOMContentLoaded', () => {\n    apply();\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.addEventListener('click', () => {\n        mode = button.dataset.themeChoice;\n        try { localStorage.setItem('resume-theme', mode); } catch (_) {}\n        apply();\n      });\n    });\n    root.classList.add('theme-ready');\n  });\n})();"
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxim Brashenko — Resume</title><link rel="icon" href="favicon.svg"><link rel="alternate" type="text/markdown" href="{NAME}.md"><style>{style}</style><script>{theme_script}</script></head>
-<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="{NAME}.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="{NAME}.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main>{body}<footer>Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer></main></body></html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><link rel="icon" href="{prefix}favicon.svg"><link rel="alternate" type="text/markdown" href="{prefix}{name}.md"><style>{style}</style><script>{theme_script}</script></head>
+<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="{prefix}{name}.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="{NAME}.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div>{language_nav}<div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main>{body}<footer>{current} <a href="{canonical}">{canonical.removeprefix("https://")}</a></footer></main></body></html>
 '''
 
 
@@ -99,15 +103,15 @@ class MainText(HTMLParser):
             self.parts.append(data)
 
 
-def validate(rendered):
-    if PAGE.read_text(encoding='utf-8') != rendered:
+def validate(rendered, page, pdf):
+    if page.read_text(encoding='utf-8') != rendered:
         raise SystemExit('HTML is out of date; run python build.py')
-    info = subprocess.check_output(['pdfinfo', str(PDF)], text=True)
+    info = subprocess.check_output(['pdfinfo', str(pdf)], text=True)
     if not re.search(r'^Pages:\s+[12][ \t]*$', info, re.M):
         raise SystemExit('Expected a one- or two-page PDF')
     parser = MainText()
     parser.feed(rendered)
-    actual = subprocess.check_output(['pdftotext', '-raw', str(PDF), '-'], text=True)
+    actual = subprocess.check_output(['pdftotext', '-raw', str(pdf), '-'], text=True)
     def normalize(value):
         return re.sub(r'\s+|•', '', value).casefold()
     if normalize(' '.join(parser.parts)) != normalize(actual):
@@ -119,11 +123,16 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument('--check', action='store_true', help='Validate committed artifacts without rebuilding')
     args = cli.parse_args()
-    rendered = render_html()
-    if not args.check:
-        PAGE.write_text(rendered, encoding='utf-8')
-        HTML(string=render_html(interactive=False), base_url=str(ROOT)).write_pdf(str(PDF))
-    validate(rendered)
+    for lang in LANGUAGES:
+        page = ROOT / ('index.html' if lang == 'en' else 'ru/index.html')
+        pdf = ROOT / f'{NAME}_{lang}.pdf'
+        rendered = render_html(lang)
+        if not args.check:
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(rendered, encoding='utf-8')
+            HTML(string=render_html(lang, interactive=False), base_url=str(page.parent)).write_pdf(str(pdf))
+        validate(rendered, page, pdf)
+        print(f'Validated {lang}')
 
 
 if __name__ == '__main__':
