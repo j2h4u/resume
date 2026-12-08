@@ -28,7 +28,7 @@ Nov 2025 — Mar 2026
 - Redesigned an ETL pipeline processing millions of Excel rows using PostgreSQL, Redis, and Metabase for executive and marketing analytics. Reduced processing time from 20–30 hours to 8 minutes, made results deterministic, and uncovered errors in previous manual calculations.
 - Developed Telegram bots, automation tools, and internal observability tooling to improve operational efficiency and infrastructure reliability.
 
-### Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer · [Hiveon](https://hiveon.net/)
+### Lead ASIC Firmware Engineer → Development Team Lead → Senior Software Engineer · [Hiveon](https://www.linkedin.com/company/hiveon)
 
 Oct 2019 — Jul 2025
 
