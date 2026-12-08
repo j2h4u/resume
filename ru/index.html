@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Максим Бращенко — Резюме</title><link rel="icon" href="../favicon.svg"><link rel="alternate" type="text/markdown" href="../maxim-brashenko-resume_ru.md"><style>/* Design tokens: semantic roles, shared by screen and print. */
+:root {
+  --font-family: Arial, Helvetica, sans-serif;
+  --type-name: 2.25rem;
+  --type-role: 1.5rem;
+  --type-section: 1.3125rem;
+  --type-position: 1.125rem;
+  --type-body: 1.0625rem;
+  --type-subtitle: 1rem;
+  --type-meta: .9375rem;
+  --type-control: .875rem;
+  --type-footer: .875rem;
+  --leading-body: 1.55;
+  --leading-heading: 1.25;
+  --weight-normal: 400;
+  --weight-strong: 700;
+  --space-inline: .375rem;
+  --space-paragraph: .625rem;
+  --space-list: .625rem;
+  --space-position: 1.5rem;
+  --space-disclosure: .875rem;
+  --size-disclosure-icon: .5rem;
+  --space-section: 2rem;
+  --space-header: 1.25rem;
+  --space-page: clamp(1.25rem, 5vw, 3rem);
+  --space-toolbar: .875rem;
+  --space-control: .5rem;
+  --space-control-group: 1.75rem;
+  --page-width: 56rem;
+  --radius-control: .625rem;
+  --size-control: 2.75rem;
+  --ink: #17191c;
+  --muted: #505b69;
+  --accent: #175e98;
+  --canvas: #eef1f4;
+  --paper: #fff;
+  --border: #cdd4de;
+  --control: #fff;
+  --control-hover: #e7edf4;
+  --active: #24364b;
+  --active-ink: #fff;
+  --shadow: 0 3px 20px #0002;
+}
+
+/* Semantic document elements; no layout values in the source Markdown. */
+* { box-sizing: border-box; }
+html { background: var(--canvas); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-family);
+  font-size: var(--type-body);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-body);
+}
+main {
+  width: var(--page-width);
+  max-width: 100%;
+  margin: var(--space-toolbar) auto;
+  padding: var(--space-page);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+h1, h2, h3 { line-height: var(--leading-heading); font-weight: var(--weight-strong); }
+h1 { font-size: var(--type-name); margin: 0 0 var(--space-inline); }
+h1 + p { font-size: var(--type-role); margin: 0; line-height: var(--leading-heading); }
+h1 + p + p { font-size: var(--type-subtitle); font-weight: var(--weight-strong); }
+h1 + p + p + p {
+  font-size: var(--type-meta);
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-header);
+}
+h2 {
+  color: var(--accent);
+  font-size: var(--type-section);
+  margin: var(--space-section) 0 var(--space-paragraph);
+  break-after: avoid;
+}
+h3 { font-size: var(--type-position); margin: var(--space-position) 0 0; break-after: avoid; }
+h3 + p { color: var(--muted); font-size: var(--type-meta); margin: 0; break-after: avoid; }
+p { margin: var(--space-paragraph) 0; }
+ul { padding-left: 1.4em; margin: var(--space-paragraph) 0; }
+li { margin: var(--space-list) 0; break-inside: avoid; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--space-section); }
+
+/* Screen-only themes and controls. */
+@media screen {
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e8edf3; --muted: #aab5c4; --accent: #91c7ff;
+    --canvas: #11151b; --paper: #1c222b; --border: #465365;
+    --control: #222a35; --control-hover: #303c4b;
+    --active: #c7d9ed; --active-ink: #142236; --shadow: 0 3px 20px #0005;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+      color-scheme: dark;
+      --ink: #e8edf3; --muted: #aab5c4; --accent: #91c7ff;
+      --canvas: #11151b; --paper: #1c222b; --border: #465365;
+      --control: #222a35; --control-hover: #303c4b;
+      --active: #c7d9ed; --active-ink: #142236; --shadow: 0 3px 20px #0005;
+    }
+  }
+  .toolbar {
+    width: var(--page-width); max-width: 100%; margin: 0 auto;
+    padding: var(--space-toolbar) var(--space-control) 0;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: var(--space-control); flex-wrap: wrap;
+  }
+  .downloads, .theme-switch { display: flex; align-items: center; gap: var(--space-inline); flex-wrap: wrap; }
+  .toolbar a, .theme-switch button {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-control);
+    min-height: var(--size-control); padding: var(--space-control) var(--space-toolbar);
+    border: 1px solid var(--border); border-radius: var(--radius-control);
+    background: var(--control); color: var(--ink);
+    font: var(--weight-strong) var(--type-control)/var(--leading-heading) var(--font-family);
+    text-decoration: none; cursor: pointer;
+  }
+  .toolbar a:hover, .theme-switch button:hover { background: var(--control-hover); }
+  .theme-switch { display: none; }
+  .theme-ready .theme-switch { display: flex; }
+  .theme-switch button { width: var(--size-control); padding: var(--space-control); border-color: transparent; background: transparent; }
+  .theme-switch button[aria-pressed="true"] { background: var(--active); color: var(--active-ink); }
+  .toolbar a:focus-visible, .theme-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 56rem) {
+    main { margin: 0 auto; box-shadow: none; }
+    .toolbar { padding: var(--space-toolbar); }
+  }
+}
+
+/* Print projection: same semantics, different token values. */
+@page { size: A4; margin: 15mm 17mm; }
+@media print {
+  :root {
+    --type-name: 25pt; --type-role: 16pt; --type-section: 14pt;
+    --type-position: 12pt; --type-body: 11pt; --type-subtitle: 10.5pt;
+    --type-meta: 10pt; --type-footer: 9pt;
+    --leading-body: 1.3; --leading-heading: 1.2;
+    --space-inline: 1mm; --space-paragraph: 1.5mm; --space-list: 1.5mm;
+    --space-position: 4mm; --space-section: 5mm; --space-header: 3mm;
+    --space-page: 0; --page-width: auto; --canvas: #fff; --shadow: none;
+    --ink: #17191c; --muted: #505b69; --accent: #175e98;
+  }
+  .toolbar { display: none; }
+  main { margin: 0; }
+  h2, h3 { break-after: avoid; }
+}
+
+/* Native experience disclosures, independent of the print projection. */
+@media screen {
+  .experience-item { border-bottom: 1px solid var(--border); }
+  .experience-item summary {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-control); padding: var(--space-disclosure) 0;
+    cursor: pointer; list-style: none;
+  }
+  .experience-item summary::-webkit-details-marker { display: none; }
+  .experience-item summary::after {
+    content: ""; flex: none;
+    width: var(--size-disclosure-icon); height: var(--size-disclosure-icon);
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); margin: 0 var(--space-control);
+  }
+  .experience-item[open] summary::after { transform: rotate(225deg); }
+  .experience-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .experience-label { display: flex; flex-direction: column; gap: var(--space-inline); min-width: 0; }
+  .experience-title { font-size: var(--type-position); font-weight: var(--weight-strong); line-height: var(--leading-heading); }
+  .experience-dates { font-size: var(--type-meta); color: var(--muted); }
+  .experience-item > ul { margin-top: 0; margin-bottom: var(--space-disclosure); }
+}
+
+@media screen {
+  .toolbar { gap: var(--space-control-group); }
+  .language-switch { display: flex; gap: var(--space-inline); margin-left: auto; }
+  .language-switch a { min-width: var(--size-control); padding: var(--space-control); border-color: transparent; background: transparent; }
+  .language-switch a[aria-current="page"] { background: var(--active); color: var(--active-ink); }
+  @media (max-width: 32rem) {
+    .toolbar { justify-content: space-between; gap: var(--space-control-group); }
+    .downloads { flex-basis: 100%; }
+    .language-switch { margin-left: 0; }
+  }
+}
+</style><script>(() => {
+  const root = document.documentElement;
+  const modes = ['light', 'system', 'dark'];
+  let mode = 'light';
+  try { const saved = localStorage.getItem('resume-theme'); if (modes.includes(saved)) mode = saved; } catch (_) {}
+  function apply() {
+    root.dataset.theme = mode;
+    document.querySelectorAll('[data-theme-choice]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode));
+    });
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply();
+    document.querySelectorAll('[data-theme-choice]').forEach(button => {
+      button.addEventListener('click', () => {
+        mode = button.dataset.themeChoice;
+        try { localStorage.setItem('resume-theme', mode); } catch (_) {}
+        apply();
+      });
+    });
+    root.classList.add('theme-ready');
+  });
+})();</script></head>
+<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="../maxim-brashenko-resume_ru.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="maxim-brashenko-resume.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div><div class="language-switch" role="group" aria-label="Language"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="ru" lang="ru" aria-current="page">RU</a></div><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main><h1>Максим Бращенко</h1>
+<p><strong>AI Productivity Engineer</strong></p>
+<p>Повышение продуктивности разработчиков · Совместная работа людей и AI-агентов · Инженерия качества</p>
+<p>Алматы, Казахстан · <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> · <a href="https://www.linkedin.com/in/j2h4u/">linkedin.com/in/j2h4u</a> · <a href="https://github.com/j2h4u">github.com/j2h4u</a></p>
+<p>Помогаю инженерным командам создавать более качественное ПО с помощью AI. Развиваю существующие продукты, снижаю избыточную сложность, совершенствую механизмы контроля качества и повышаю эффективность совместной работы людей и AI-агентов. Совмещаю практическую инженерию с исследованием потребностей пользователей и экспериментами, предпочитая проверенные решения разработке с нуля.</p>
+<h2>Опыт работы · 2019 — настоящее время</h2>
+<details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Технический партнёр (hands-on) · <a href="https://knowlu.me/">Knowlume</a></span><span class="experience-dates">Март 2026 — настоящее время</span></span></summary>
+<ul>
+<li>Развиваю существующий SaaS-продукт для обработки знаний в полностью AI-native среде разработки.</li>
+<li>Внедрил детерминированные quality gates, включая мутационное тестирование, статический анализ и обнаружение дубликатов кода, для повышения надёжности ПО, создаваемого агентами.</li>
+<li>Снизил избыточную сложность, удаляя ненужный код и заменяя собственные реализации готовыми библиотеками.</li>
+<li>Встроил Hermes в работу команды как проактивного AI-ассистента для управления проектом, продуктовой аналитики, SRE и FinOps: автоматизировал груминг бэклога, бизнес-отчётность, наблюдаемость продакшна, прогнозирование расходов и проактивные уведомления.</li>
+<li>Стабилизировал критически важные процессы и сократил время обработки с десятков минут до секунд.</li>
+</ul>
+</details>
+<details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Технический партнёр · Khabaroff Studio</span><span class="experience-dates">Ноябрь 2025 — март 2026</span></span></summary>
+<ul>
+<li>Проводил аудит, упрощал и стабилизировал кодовые базы клиентских проектов, созданные с помощью AI, устраняя технический долг и проблемы надёжности.</li>
+<li>Переработал ETL-пайплайн для миллионов строк Excel на базе PostgreSQL, Redis и Metabase для аналитики руководства и маркетинга. Сократил время обработки с 20–30 часов до 8 минут, обеспечил детерминированность результатов и выявил ошибки в прежних ручных расчётах.</li>
+<li>Разрабатывал Telegram-ботов, средства автоматизации и внутренний инструментарий наблюдаемости для повышения операционной эффективности и надёжности инфраструктуры.</li>
+</ul>
+</details>
+<details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Ведущий инженер ASIC-прошивок → Тимлид разработки → Senior Software Engineer · Hiveon</span><span class="experience-dates">Октябрь 2019 — июль 2025</span></span></summary>
+<ul>
+<li>Присоединился к компании после улучшений её открытых проектов, за две недели перешёл из технической поддержки в разработку ASIC-прошивок и создавал эксплуатационные инструменты на Go и Bash для разнородного оборудования ASIC- и GPU-майнинга.</li>
+<li>Руководил командой из 5–6 инженеров, продолжая самостоятельно решать инженерные задачи; позднее вернулся к роли senior individual contributor с зоной ответственности уровня staff, подчиняясь непосредственно CTO.</li>
+<li>Исследовал поведение устройств методом обратной разработки, проводил ревью кода, устранял инциденты в продакшне, наставлял инженеров и QA-специалистов, помогал командам ориентироваться в сложной аппаратной предметной области.</li>
+<li>Одновременно работал как Forward-Deployed Engineer / Technical Success Partner для партнёров Hiveon — WATTUM (Техас, США), Adaptic (Швеция) и Block One Technology (Канада), погружаясь в работу клиентских команд и превращая проблемы эксплуатации в улучшения продукта.</li>
+</ul>
+</details>
+<h2>Ключевые компетенции</h2>
+<p><strong>Инженерная продуктивность:</strong> Внутренний инструментарий разработчиков · Непрерывное совершенствование SDLC/PDLC · Developer Experience (DX) · Agent Experience (AX) · Совместная работа людей и агентов</p>
+<p><strong>Инженерия качества:</strong> Quality gates · Снижение сложности · Статический анализ · Разработка на основе спецификаций · Автоматизированное ревью кода</p>
+<p><strong>AI-native разработка:</strong> Агентные рабочие процессы · Harness engineering · Context engineering · MCP · RAG и гибридный поиск</p>
+<p><strong>Product Discovery:</strong> Исследование пользователей · Быстрое прототипирование · Проверка гипотез</p>
+<p><strong>Техническая экспертиза:</strong> Open-source инженерия · Системная интеграция · Python · Go · TypeScript · Rust · Bash · Linux · Docker</p>
+<p><strong>Практикую AI-native разработку с 2022 года.</strong></p>
+<p><strong>Языки:</strong> Русский (родной) · Английский (средний уровень)</p>
+<h2>Инструментарий разработчиков, open source и AI-проекты</h2>
+<p><strong>Open source:</strong> Контрибьютор ctx.rs, Hermes Agent, Context Gateway, Git. Ship. Done. и OpenClaw.</p>
+<ul>
+<li><strong>Агентная инженерия:</strong> Enji Guard CLI/MCP для автоматизированного аудита кода; Cross AI Review для взаимной критической проверки и планирования несколькими агентами.</li>
+<li><strong>DX кодовых агентов:</strong> Инструменты оптимизации контекста, анализа репозиториев, управления сессиями, документации для AI, рабочих процессов Claude Code и безопасного исследования кодовых баз.</li>
+<li><strong>MCP и поиск:</strong> Несколько MCP-серверов для агентов; гибридный RAG dotmd, объединяющий семантический поиск, BM25, графы знаний, RRF и переранжирование с помощью cross-encoder.</li>
+</ul>
+<footer>Актуальная версия: <a href="https://j2h4u.github.io/resume/ru/">j2h4u.github.io/resume/ru/</a></footer></main></body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxim Brashenko — Resume</title><link rel="icon" href="favicon.svg"><link rel="alternate" type="text/markdown" href="maxim-brashenko-resume.md"><style>/* Design tokens: semantic roles, shared by screen and print. */
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxim Brashenko — Resume</title><link rel="icon" href="favicon.svg"><link rel="alternate" type="text/markdown" href="maxim-brashenko-resume_en.md"><style>/* Design tokens: semantic roles, shared by screen and print. */
 :root {
   --font-family: Arial, Helvetica, sans-serif;
   --type-name: 2.25rem;
@@ -26,6 +26,7 @@
   --space-page: clamp(1.25rem, 5vw, 3rem);
   --space-toolbar: .875rem;
   --space-control: .5rem;
+  --space-control-group: 1.75rem;
   --page-width: 56rem;
   --radius-control: .625rem;
   --size-control: 2.75rem;
@@ -171,6 +172,18 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
   .experience-dates { font-size: var(--type-meta); color: var(--muted); }
   .experience-item > ul { margin-top: 0; margin-bottom: var(--space-disclosure); }
 }
+
+@media screen {
+  .toolbar { gap: var(--space-control-group); }
+  .language-switch { display: flex; gap: var(--space-inline); margin-left: auto; }
+  .language-switch a { min-width: var(--size-control); padding: var(--space-control); border-color: transparent; background: transparent; }
+  .language-switch a[aria-current="page"] { background: var(--active); color: var(--active-ink); }
+  @media (max-width: 32rem) {
+    .toolbar { justify-content: space-between; gap: var(--space-control-group); }
+    .downloads { flex-basis: 100%; }
+    .language-switch { margin-left: 0; }
+  }
+}
 </style><script>(() => {
   const root = document.documentElement;
   const modes = ['light', 'system', 'dark'];
@@ -195,7 +208,7 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
     root.classList.add('theme-ready');
   });
 })();</script></head>
-<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="maxim-brashenko-resume.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="maxim-brashenko-resume.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main><h1>Maxim Brashenko</h1>
+<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="maxim-brashenko-resume_en.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="maxim-brashenko-resume.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div><div class="language-switch" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="ru/" hreflang="ru" lang="ru">RU</a></div><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main><h1>Maxim Brashenko</h1>
 <p><strong>AI Productivity Engineer</strong></p>
 <p>Developer Acceleration · Human–Agent Collaboration · Quality Engineering</p>
 <p>Almaty, Kazakhstan · <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> · <a href="https://www.linkedin.com/in/j2h4u/">linkedin.com/in/j2h4u</a> · <a href="https://github.com/j2h4u">github.com/j2h4u</a></p>
