@@ -27,6 +27,8 @@
   --space-toolbar: .875rem;
   --space-control: .5rem;
   --space-control-group: 1.75rem;
+  --space-contact-links: 1rem;
+  --size-contact-icon: 1.0625rem;
   --page-width: 56rem;
   --radius-control: .625rem;
   --size-control: 2.75rem;
@@ -234,6 +236,31 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
 @media print {
   .mobile-appearance, .language-dropdown { display: none; }
 }
+
+/* Web contact projection: readable labels, compact layout, accessible links. */
+@media screen {
+  .contact-block {
+    font-size: var(--type-meta);
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-header);
+    margin: var(--space-paragraph) 0;
+  }
+  .contact-location { margin: 0; }
+  .contact-links {
+    display: flex; align-items: center; flex-wrap: wrap;
+    column-gap: var(--space-contact-links);
+  }
+  .contact-links a {
+    display: inline-flex; align-items: center; gap: var(--space-inline);
+    min-height: var(--size-control);
+    text-decoration: none;
+    font-weight: var(--weight-strong);
+  }
+  .contact-links a:hover { text-decoration: underline; }
+  .contact-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .contact-links svg { width: var(--size-contact-icon); height: var(--size-contact-icon); flex: none; }
+}
 </style><script>(() => {
   const root = document.documentElement;
   const modes = ['light', 'system', 'dark'];
@@ -261,7 +288,7 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
 <body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="../maxim-brashenko-resume_ru.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="../maxim-brashenko-resume_ru.md" download aria-label="Download Markdown"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="format-long">Markdown</span><span class="format-short" aria-hidden="true">MD</span></a></div><div class="language-switch" role="group" aria-label="Language"><a href="../" hreflang="en" lang="en">EN</a><a href="./" hreflang="ru" lang="ru" aria-current="page">RU</a></div><div class="language-dropdown"><label><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg><select aria-label="Язык резюме" id="resume-language"><option value="../">EN</option><option value="./" selected>RU</option></select></label></div><div class="theme-switch desktop-theme" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main><h1>Максим Бращенко</h1>
 <p><strong>AI Productivity Engineer</strong></p>
 <p>Повышение продуктивности разработчиков · Совместная работа людей и AI-агентов · Инженерия качества</p>
-<p>Алматы, Казахстан · <a href="mailto:maxim.brashenko+cv@gmail.com">maxim.brashenko+cv@gmail.com</a> · <a href="https://www.linkedin.com/in/j2h4u/">LinkedIn</a> · <a href="https://github.com/j2h4u">GitHub</a></p>
+<div class="contact-block"><p class="contact-location">Алматы, Казахстан</p><div class="contact-links"><a href="mailto:maxim.brashenko+cv@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a> <a href="https://www.linkedin.com/in/j2h4u/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg><span>LinkedIn</span></a> <a href="https://github.com/j2h4u"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.3a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 7a4.4 4.4 0 0 0-.1-3.3s-1-.3-3.5 1.3a13.4 13.4 0 0 0-7 0C5.4 3.4 4.4 3.7 4.4 3.7A4.4 4.4 0 0 0 4.3 7 4.7 4.7 0 0 0 3 10.4c0 4.7 2.9 5.7 5.6 6A3 3 0 0 0 8 18.7V22"/></svg><span>GitHub</span></a></div></div>
 <p>Помогаю инженерным командам создавать более качественное ПО с помощью AI. Развиваю существующие продукты, снижаю избыточную сложность, совершенствую механизмы контроля качества и повышаю эффективность совместной работы людей и AI-агентов. Совмещаю практическую инженерию с исследованием потребностей пользователей и экспериментами, предпочитая проверенные решения разработке с нуля.</p>
 <h2>Опыт работы · 2019 — настоящее время</h2>
 <details class="experience-item"><summary><span class="experience-label"><span class="experience-title">Технический партнёр (hands-on) · <a href="https://knowlu.me/">Knowlume</a></span><span class="experience-dates">Март 2026 — настоящее время</span></span></summary>
