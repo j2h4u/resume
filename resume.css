@@ -18,6 +18,8 @@
   --space-paragraph: .625rem;
   --space-list: .625rem;
   --space-position: 1.5rem;
+  --space-disclosure: .875rem;
+  --size-disclosure-icon: .5rem;
   --space-section: 2rem;
   --space-header: 1.25rem;
   --space-page: clamp(1.25rem, 5vw, 3rem);
@@ -144,4 +146,27 @@ footer { font-size: var(--type-footer); color: var(--muted); margin-top: var(--s
   .toolbar { display: none; }
   main { margin: 0; }
   h2, h3 { break-after: avoid; }
+}
+
+/* Native experience disclosures, independent of the print projection. */
+@media screen {
+  .experience-item { border-bottom: 1px solid var(--border); }
+  .experience-item summary {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-control); padding: var(--space-disclosure) 0;
+    cursor: pointer; list-style: none;
+  }
+  .experience-item summary::-webkit-details-marker { display: none; }
+  .experience-item summary::after {
+    content: ""; flex: none;
+    width: var(--size-disclosure-icon); height: var(--size-disclosure-icon);
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); margin: 0 var(--space-control);
+  }
+  .experience-item[open] summary::after { transform: rotate(225deg); }
+  .experience-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .experience-label { display: flex; flex-direction: column; gap: var(--space-inline); min-width: 0; }
+  .experience-title { font-size: var(--type-position); font-weight: var(--weight-strong); line-height: var(--leading-heading); }
+  .experience-dates { font-size: var(--type-meta); color: var(--muted); }
+  .experience-item > ul { margin-top: 0; margin-bottom: var(--space-disclosure); }
 }

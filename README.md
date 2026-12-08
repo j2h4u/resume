@@ -23,3 +23,7 @@ Keep the public PDF and Markdown filenames stable so shared links remain valid.
 ## Design tokens
 
 `resume.css` defines semantic type, spacing, layout, and color tokens. The document elements consume these tokens; print overrides token values independently from the screen. Light is the first-visit default, with optional system and dark modes. Keep Markdown free of styling and presentation markup.
+
+## Experience projections
+
+The web renderer uses Pandoc's document AST to project experience headings and their dates into native, initially collapsed `details` elements. The PDF renders the unmodified document AST, with all experience visible. Both projections are checked for matching text. No HTML markup is needed in Markdown.

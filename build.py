@@ -1,6 +1,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import argparse
+import json
 import re
 import subprocess
 from weasyprint import HTML
@@ -12,8 +13,65 @@ PAGE = ROOT / 'index.html'
 PDF = ROOT / f'{NAME}.pdf'
 
 
-def render_html():
-    body = subprocess.check_output(['pandoc', '--from=commonmark', '--to=html5', '--wrap=none', str(SOURCE)], text=True)
+def render_body(interactive):
+    document = json.loads(subprocess.check_output(
+        ['pandoc', '--from=commonmark', '--to=json', str(SOURCE)], text=True
+    ))
+
+    def to_html(blocks):
+        return subprocess.check_output(
+            ['pandoc', '--from=json', '--to=html5', '--wrap=none'],
+            input=json.dumps({**document, 'blocks': blocks}), text=True
+        )
+
+    if not interactive:
+        return to_html(document['blocks'])
+
+    # Project level-three headings within the experience section as native
+    # disclosure widgets. Keep the canonical Markdown and print AST unchanged.
+    output = []
+    in_experience = False
+    job_open = False
+    blocks = document['blocks']
+    i = 0
+    while i < len(blocks):
+        block = blocks[i]
+        if block['t'] == 'Header':
+            level, _, title = block['c']
+            if level <= 3 and job_open:
+                output.append({'t': 'RawBlock', 'c': ['html', '</details>']})
+                job_open = False
+            if level == 2:
+                in_experience = (
+                    bool(title) and title[0]['t'] == 'Str'
+                    and title[0]['c'] == 'Selected'
+                    and len(title) >= 3 and title[2]['c'] == 'Experience'
+                )
+            if level == 3 and in_experience:
+                if i + 1 >= len(blocks) or blocks[i + 1]['t'] != 'Para':
+                    raise ValueError('Experience heading must be followed by dates')
+                heading = to_html([{'t': 'Plain', 'c': title}]).strip()
+                dates = to_html([{'t': 'Plain', 'c': blocks[i + 1]['c']}]).strip()
+                summary = (
+                    '<details class="experience-item"><summary>'
+                    '<span class="experience-label">'
+                    f'<span class="experience-title">{heading}</span>'
+                    f'<span class="experience-dates">{dates}</span></span>'
+                    '</summary>'
+                )
+                output.append({'t': 'RawBlock', 'c': ['html', summary]})
+                job_open = True
+                i += 2
+                continue
+        output.append(block)
+        i += 1
+    if job_open:
+        output.append({'t': 'RawBlock', 'c': ['html', '</details>']})
+    return to_html(output)
+
+
+def render_html(interactive=True):
+    body = render_body(interactive)
     style = (ROOT / 'resume.css').read_text(encoding='utf-8')
     theme_script = "(() => {\n  const root = document.documentElement;\n  const modes = ['light', 'system', 'dark'];\n  let mode = 'light';\n  try { const saved = localStorage.getItem('resume-theme'); if (modes.includes(saved)) mode = saved; } catch (_) {}\n  function apply() {\n    root.dataset.theme = mode;\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode));\n    });\n  }\n  apply();\n  document.addEventListener('DOMContentLoaded', () => {\n    apply();\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.addEventListener('click', () => {\n        mode = button.dataset.themeChoice;\n        try { localStorage.setItem('resume-theme', mode); } catch (_) {}\n        apply();\n      });\n    });\n    root.classList.add('theme-ready');\n  });\n})();"
     return f'''<!doctype html>
@@ -64,7 +122,7 @@ def main():
     rendered = render_html()
     if not args.check:
         PAGE.write_text(rendered, encoding='utf-8')
-        HTML(filename=str(PAGE)).write_pdf(str(PDF))
+        HTML(string=render_html(interactive=False), base_url=str(ROOT)).write_pdf(str(PDF))
     validate(rendered)
 
 

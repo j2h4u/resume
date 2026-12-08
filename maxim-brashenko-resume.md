@@ -6,8 +6,6 @@ Developer Acceleration · Human–Agent Collaboration · Quality Engineering
 
 Almaty, Kazakhstan · [maxim.brashenko+cv@gmail.com](mailto:maxim.brashenko+cv@gmail.com) · [linkedin.com/in/j2h4u](https://www.linkedin.com/in/j2h4u/) · [github.com/j2h4u](https://github.com/j2h4u)
 
-## Profile
-
 I help engineering teams build better software with AI. My focus is on improving existing products, reducing unnecessary complexity, strengthening quality gates, and making collaboration between people and AI agents more effective. I combine hands-on engineering with user discovery and experimentation, favoring proven solutions over building from scratch.
 
 ## Selected Experience · 2019–Present
