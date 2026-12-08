@@ -14,8 +14,12 @@ python build.py
 python build.py --check
 ```
 
-The build renders Markdown with Pandoc, prints HTML with WeasyPrint (no browser), and verifies that the PDF is one page and contains the same text as the HTML. Local builds are optional; CI generates and commits both artifacts automatically.
+The build renders Markdown with Pandoc, prints HTML with WeasyPrint (no browser), and verifies that the PDF is one or two pages and contains the same text as the HTML. Local builds are optional; CI generates and commits both artifacts automatically.
 
 Edit the Markdown directly on master (including through the GitHub web editor or API). GitHub Actions builds and verifies both formats, commits the generated files back to master, and explicitly deploys the verified public files to GitHub Pages. Pull requests build and validate without publishing. A manual run is also available from the Actions tab. No intermediate build branch is needed. The workflow uses the repository GITHUB_TOKEN; its generated commits do not recursively trigger the workflow. GitHub Pages supports direct deployment from this workflow on the configured source branch; the recommended Pages source setting is GitHub Actions.
 
 Keep the public PDF and Markdown filenames stable so shared links remain valid.
+
+## Design tokens
+
+`resume.css` defines semantic type, spacing, layout, and color tokens. The document elements consume these tokens; print overrides token values independently from the screen. Light is the first-visit default, with optional system and dark modes. Keep Markdown free of styling and presentation markup.

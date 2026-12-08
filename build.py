@@ -15,10 +15,10 @@ PDF = ROOT / f'{NAME}.pdf'
 def render_html():
     body = subprocess.check_output(['pandoc', '--from=commonmark', '--to=html5', '--wrap=none', str(SOURCE)], text=True)
     style = (ROOT / 'resume.css').read_text(encoding='utf-8')
-    theme_script = "(() => {\n  const root = document.documentElement;\n  const modes = ['light', 'system', 'dark'];\n  let mode = 'system';\n  try { const saved = localStorage.getItem('resume-theme'); if (modes.includes(saved)) mode = saved; } catch (_) {}\n  function apply() {\n    root.dataset.theme = mode;\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode));\n    });\n  }\n  apply();\n  document.addEventListener('DOMContentLoaded', () => {\n    apply();\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.addEventListener('click', () => {\n        mode = button.dataset.themeChoice;\n        try { localStorage.setItem('resume-theme', mode); } catch (_) {}\n        apply();\n      });\n    });\n    root.classList.add('theme-ready');\n  });\n})();"
+    theme_script = "(() => {\n  const root = document.documentElement;\n  const modes = ['light', 'system', 'dark'];\n  let mode = 'light';\n  try { const saved = localStorage.getItem('resume-theme'); if (modes.includes(saved)) mode = saved; } catch (_) {}\n  function apply() {\n    root.dataset.theme = mode;\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === mode));\n    });\n  }\n  apply();\n  document.addEventListener('DOMContentLoaded', () => {\n    apply();\n    document.querySelectorAll('[data-theme-choice]').forEach(button => {\n      button.addEventListener('click', () => {\n        mode = button.dataset.themeChoice;\n        try { localStorage.setItem('resume-theme', mode); } catch (_) {}\n        apply();\n      });\n    });\n    root.classList.add('theme-ready');\n  });\n})();"
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maxim Brashenko — Resume</title><link rel="icon" href="favicon.svg"><link rel="alternate" type="text/markdown" href="{NAME}.md"><style>{style}</style><script>{theme_script}</script></head>
-<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="{NAME}.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="{NAME}.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main>{body}<footer>Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer></main></body></html>
+<body><nav class="toolbar" aria-label="Resume controls"><div class="downloads"><a href="{NAME}.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>PDF</span></a> <a href="{NAME}.md" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Markdown</span></a></div><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button type="button" data-theme-choice="system" title="System theme" aria-label="System theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></nav><main>{body}<footer>Current version: <a href="https://j2h4u.github.io/resume/">j2h4u.github.io/resume/</a></footer></main></body></html>
 '''
 
 
@@ -45,7 +45,32 @@ def validate(rendered):
     if PAGE.read_text(encoding='utf-8') != rendered:
         raise SystemExit('HTML is out of date; run python build.py')
     info = subprocess.check_output(['pdfinfo', str(PDF)], text=True)
-    if not re.search(r'^Pages:\s+1$', info, re.M):
+    if not re.search(r'^Pages:\s+[12]\s*
+        raise SystemExit('Expected a one- or two-page PDF')
+    parser = MainText()
+    parser.feed(rendered)
+    actual = subprocess.check_output(['pdftotext', '-raw', str(PDF), '-'], text=True)
+    def normalize(value):
+        return re.sub(r'\s+|•', '', value).casefold()
+    if normalize(' '.join(parser.parts)) != normalize(actual):
+        raise SystemExit('PDF text differs from HTML')
+    print('Verified: current HTML, one- or two-page PDF, matching text')
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument('--check', action='store_true', help='Validate committed artifacts without rebuilding')
+    args = cli.parse_args()
+    rendered = render_html()
+    if not args.check:
+        PAGE.write_text(rendered, encoding='utf-8')
+        HTML(filename=str(PAGE)).write_pdf(str(PDF))
+    validate(rendered)
+
+
+if __name__ == '__main__':
+    main()
+, info, re.M):
         raise SystemExit('Expected a one-page PDF')
     parser = MainText()
     parser.feed(rendered)
