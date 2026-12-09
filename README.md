@@ -17,3 +17,7 @@ python build.py --check
 ```
 
 GitHub Actions builds both languages, validates PDF page counts and text parity, commits generated files, and deploys the public files to Pages. Edit the Markdown directly on master; no intermediate branch is required. Pull requests build without publishing. No legacy download aliases are maintained.
+
+## Browser behavior
+
+The build embeds independent classic scripts from `js/language.js` and `js/theme.js` in the web pages only. The language script checks the saved manual choice, then the primary browser language; Russian locales select Russian, everything else falls back to English. Direct Russian links stay Russian. Manual selection wins even when storage is blocked. The theme script independently manages appearance. Test language routing with `node --test js/*.test.cjs` (Node.js 20+); CI runs these tests before rendering.

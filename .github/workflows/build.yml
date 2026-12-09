@@ -6,6 +6,7 @@ on:
       - maxim-brashenko-resume_*.md
       - resume.css
       - build.py
+      - js/**
       - requirements.txt
       - favicon.svg
       - .github/workflows/build.yml
@@ -34,6 +35,7 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y pandoc poppler-utils fonts-liberation libpango-1.0-0 libpangoft2-1.0-0
       - run: pip install -r requirements.txt
+      - run: node --test js/*.test.cjs
       - run: python build.py
       - name: Commit generated formats
         id: publish
