@@ -8,6 +8,7 @@ on:
       - build.py
       - resume_document.py
       - test_resume_document.py
+      - ci/**
       - js/**
       - requirements.txt
       - favicon.svg
@@ -39,6 +40,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: node --test js/*.test.cjs
       - run: python -m unittest test_resume_document
+      - run: python -m unittest discover -s ci -p 'test_*.py'
       - run: python build.py
       - name: Commit generated formats
         id: publish
@@ -66,6 +68,15 @@ jobs:
           cp index.html maxim-brashenko-resume_en.md maxim-brashenko-resume_ru.md maxim-brashenko-resume_en.pdf maxim-brashenko-resume_ru.pdf favicon.svg site/
           mkdir -p site/ru
           cp ru/index.html site/ru/
+      - name: Generate release manifest
+        if: steps.publish.outputs.ready == 'true'
+        run: python ci/verify_release.py manifest site release-manifest.json
+      - uses: actions/upload-artifact@v4
+        if: steps.publish.outputs.ready == 'true'
+        with:
+          name: release-manifest
+          path: release-manifest.json
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         if: steps.publish.outputs.ready == 'true'
         with:
@@ -82,19 +93,54 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      provider_status: ${{ steps.deployment.outcome }}
     steps:
-      - name: Clear conflicting stale Pages deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          status=$(gh api "repos/$GITHUB_REPOSITORY/pages/deployments/ce01ee3ebddf05a284f279c505b7e95a37c2a2b6" --jq '.status' 2>/dev/null || true)
-          echo "Previous deployment status: $status"
-          case "$status" in
-            succeed|success|failed|cancelled|canceled) ;;
-            *) gh api -X POST "repos/$GITHUB_REPOSITORY/pages/deployments/ce01ee3ebddf05a284f279c505b7e95a37c2a2b6/cancel" || true ;;
-          esac
-      - name: Deploy verified resume
+      - name: Publish resume
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
         with:
           timeout: 1200000
+      - name: Record provider status
+        if: always()
+        run: |
+          echo "Pages deployment outcome: ${{ steps.deployment.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.deployment.outcome }}" != success ]; then
+            echo "::warning::Pages did not confirm deployment; public verification determines release verdict."
+          fi
+  smoke:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-manifest
+      - name: Verify public release independently of Pages status
+        run: python ci/verify_release.py verify release-manifest.json https://j2h4u.github.io/resume/ --timeout 1440
+  release:
+    needs: [build, deploy, smoke]
+    if: always() && needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Release verdict
+        env:
+          PROVIDER: ${{ needs.deploy.outputs.provider_status }}
+          SMOKE: ${{ needs.smoke.result }}
+        run: |
+          {
+            echo "## Release verdict"
+            echo "- Pages provider: $PROVIDER"
+            echo "- Public byte verification: $SMOKE"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SMOKE" != success ]; then
+            echo "::error::Public release not verified"
+            exit 1
+          fi
+          if [ "$PROVIDER" != success ]; then
+            echo "::warning::Public release verified despite provider failure"
+          fi
+          echo "VERIFIED: all public artifacts match this build." >> "$GITHUB_STEP_SUMMARY"

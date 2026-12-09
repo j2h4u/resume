@@ -25,3 +25,7 @@ The build embeds independent classic scripts from `js/language.js` and `js/theme
 ## Semantic document contract
 
 `resume_document.py` parses each Markdown once into a validated, typed header view over its Pandoc AST. The opening blocks must be H1 name, bold role, specializations, location and three links (Email, LinkedIn, GitHub), profile paragraph, then H2. HTML and PDF share the same AST; the web projection does not mutate it. Page title, Open Graph and Twitter metadata derive from name, role, first profile sentence and specializations. No image is generated and no metadata is duplicated in Markdown. Run `python -m unittest test_resume_document` to validate the contract and projections.
+
+## Release verification
+
+Build quality gates fail closed. The build creates an immutable SHA-256 manifest of the staged public files and uploads it as a workflow artifact. Pages deployment and public verification run independently after build; verification polls canonical EN/RU URLs and all downloads without cache-busting, for up to 24 minutes. A failed Pages action is advisory, but failed public verification is fatal. The final release job reports both outcomes. Pages still controls CDN invalidation and its official action may cancel on timeout; we do not bypass that behavior. The old deployment-ID-specific cancellation workaround has been removed. Run verifier unit tests with `python -m unittest discover -s ci -p 'test_*.py'`.
