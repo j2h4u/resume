@@ -21,3 +21,7 @@ GitHub Actions builds both languages, validates PDF page counts and text parity,
 ## Browser behavior
 
 The build embeds independent classic scripts from `js/language.js` and `js/theme.js` in the web pages only. The language script checks the saved manual choice, then the primary browser language; Russian locales select Russian, everything else falls back to English. Direct Russian links stay Russian. Manual selection wins even when storage is blocked. The theme script independently manages appearance. Test language routing with `node --test js/*.test.cjs` (Node.js 20+); CI runs these tests before rendering.
+
+## Semantic document contract
+
+`resume_document.py` parses each Markdown once into a validated, typed header view over its Pandoc AST. The opening blocks must be H1 name, bold role, specializations, location and three links (Email, LinkedIn, GitHub), profile paragraph, then H2. HTML and PDF share the same AST; the web projection does not mutate it. Page title, Open Graph and Twitter metadata derive from name, role, first profile sentence and specializations. No image is generated and no metadata is duplicated in Markdown. Run `python -m unittest test_resume_document` to validate the contract and projections.

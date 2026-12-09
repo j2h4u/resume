@@ -6,6 +6,8 @@ on:
       - maxim-brashenko-resume_*.md
       - resume.css
       - build.py
+      - resume_document.py
+      - test_resume_document.py
       - js/**
       - requirements.txt
       - favicon.svg
@@ -36,6 +38,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y pandoc poppler-utils fonts-liberation libpango-1.0-0 libpangoft2-1.0-0
       - run: pip install -r requirements.txt
       - run: node --test js/*.test.cjs
+      - run: python -m unittest test_resume_document
       - run: python build.py
       - name: Commit generated formats
         id: publish
